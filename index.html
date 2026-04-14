@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RapidAPI Tester</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>RapidAPI Tester</h1>
+        <p>Lightweight API testing tool for GET, POST, PUT, DELETE with custom headers.</p>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel panel-form">
+        <div class="panel-header">
+          <h2>Request Builder</h2>
+        </div>
+
+        <label class="field">
+          <span>Request URL</span>
+          <input id="request-url" type="url" placeholder="https://api.example.com/data" />
+        </label>
+
+        <div class="inline-fields">
+          <label class="field small">
+            <span>Method</span>
+            <select id="request-method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>DELETE</option>
+            </select>
+          </label>
+          <label class="field small">
+            <span>Timeout</span>
+            <input id="request-timeout" type="number" min="1" value="30" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Headers (JSON format)</span>
+          <textarea id="request-headers" placeholder='{"Content-Type": "application/json"}'></textarea>
+        </label>
+
+        <label class="field">
+          <span>Body (JSON)</span>
+          <textarea id="request-body" placeholder='{"name": "value"}'></textarea>
+        </label>
+
+        <div class="actions-row">
+          <button id="send-request">Send Request</button>
+        </div>
+      </section>
+
+      <section class="panel panel-response">
+        <div class="panel-header">
+          <h2>Response</h2>
+          <div id="response-meta">Status: <span id="response-status">—</span></div>
+        </div>
+        <pre id="response-output" class="response-output">No response yet.</pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
